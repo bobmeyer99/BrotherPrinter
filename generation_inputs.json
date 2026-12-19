@@ -1,0 +1,270 @@
+{
+  "profile": {
+    "editors": [
+      {
+        "id": "br_online",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1",
+            "names": {
+              "0": "Offline",
+              "1": "Online"
+            }
+          }
+        ]
+      },
+      {
+        "id": "br_state",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1,2,3,4,5,6",
+            "names": {
+              "0": "Offline",
+              "1": "Ready",
+              "2": "Printing",
+              "3": "Warming Up",
+              "4": "Warning",
+              "5": "Down",
+              "6": "Sleeping"
+            }
+          }
+        ]
+      },
+      {
+        "id": "br_error",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1,2,3,4,5,6,7,8",
+            "names": {
+              "0": "None",
+              "1": "Low Toner",
+              "2": "No Toner",
+              "3": "Low Paper",
+              "4": "No Paper",
+              "5": "Door Open",
+              "6": "Paper Jam",
+              "7": "Offline",
+              "8": "Service Requested"
+            }
+          }
+        ]
+      },
+      {
+        "id": "br_percent",
+        "ranges": [
+          {
+            "uom": "51",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "prec": 0
+          }
+        ]
+      },
+      {
+        "id": "br_pages",
+        "ranges": [
+          {
+            "uom": "56",
+            "min": 0,
+            "max": 99999999,
+            "step": 1,
+            "prec": 0
+          }
+        ]
+      },
+      {
+        "id": "br_paper",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1,2",
+            "names": {
+              "0": "OK",
+              "1": "Low",
+              "2": "Empty"
+            }
+          }
+        ]
+      },
+      {
+        "id": "br_yesno",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1",
+            "names": {
+              "0": "No",
+              "1": "Yes"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ED_CONTROLLER_ST",
+        "ranges": [
+          {
+            "subset": "0,1",
+            "uom": "25",
+            "names": {
+              "0": "Not Connected",
+              "1": "Connected"
+            }
+          }
+        ]
+      }
+    ],
+    "nodedefs": [
+      {
+        "id": "controller",
+        "name": "Brother Printer",
+        "properties": [
+          {
+            "id": "ST",
+            "name": "Status",
+            "editor": "ED_CONTROLLER_ST"
+          }
+        ],
+        "cmds": {
+          "sends": [],
+          "accepts": [
+            {
+              "id": "DISCOVER",
+              "name": "Discover",
+              "native": "false",
+              "parameters": []
+            }
+          ]
+        },
+        "links": {
+          "ctl": [],
+          "rsp": []
+        }
+      },
+      {
+        "id": "printer",
+        "name": "Brother Printer",
+        "properties": [
+          {
+            "id": "ST",
+            "name": "Online",
+            "editor": "br_online"
+          },
+          {
+            "id": "PSTATE",
+            "name": "Printer State",
+            "editor": "br_state"
+          },
+          {
+            "id": "PRINTING",
+            "name": "Printing",
+            "editor": "br_yesno"
+          },
+          {
+            "id": "LOW_TONER",
+            "name": "Low Toner",
+            "editor": "br_yesno"
+          },
+          {
+            "id": "LOW_PAPER",
+            "name": "Low Paper",
+            "editor": "br_yesno"
+          },
+          {
+            "id": "DOOR_OPEN",
+            "name": "Door Open",
+            "editor": "br_yesno"
+          },
+          {
+            "id": "JAM",
+            "name": "Paper Jam",
+            "editor": "br_yesno"
+          },
+          {
+            "id": "ERR",
+            "name": "Error",
+            "editor": "br_error"
+          },
+          {
+            "id": "TONER",
+            "name": "Toner Left",
+            "editor": "br_percent"
+          },
+          {
+            "id": "DRUM",
+            "name": "Drum Left",
+            "editor": "br_percent"
+          },
+          {
+            "id": "PAGES",
+            "name": "Page Count",
+            "editor": "br_pages"
+          },
+          {
+            "id": "PAPER",
+            "name": "Paper",
+            "editor": "br_paper"
+          }
+        ],
+        "cmds": {
+          "sends": [],
+          "accepts": [
+            {
+              "id": "REFRESH",
+              "name": "Refresh",
+              "native": "false",
+              "parameters": []
+            }
+          ]
+        },
+        "links": {
+          "ctl": [],
+          "rsp": []
+        }
+      }
+    ],
+    "linkdefs": []
+  },
+  "server_entry": {
+    "name": "Brother Printer",
+    "desc": "Shows the status of a Brother laser printer: online, ready/printing/error, low toner/paper, door open, jam, toner and drum life, page count and paper.",
+    "discover": true,
+    "mdns_enabled": true,
+    "shortPoll": 30,
+    "longPoll": 600,
+    "isyAccess": false,
+    "requireEisyui": false,
+    "extra_requirements": [
+      "requests>=2.31.0"
+    ],
+    "customParams": {
+      "printer_host": "",
+      "snmp_community": "public",
+      "printer_model": ""
+    }
+  },
+  "readme_body": "Shows the status of a Brother laser printer in eisy: online, ready/printing/error, low toner, low paper, door open, paper jam, toner and drum life, page count and paper.\n\nBuilt and tested against a **Brother HL-L2325DW** only.\n\n## What you get\n\nA controller node and one printer node with:\n\n| Value | Where it comes from |\n|---|---|\n| Online | Printer answers on the network |\n| Printer State (Ready, Printing, Warming Up, Warning, Down, Sleeping, Offline) | SNMP status plus the front-panel text (shown next to the state) |\n| Printing, Low Toner, Low Paper, Door Open, Paper Jam (each Yes/No) | SNMP status and error flags; Low Toner is also set when the toner page shows 10% or less |\n| Error (None, Low/No Toner, Low/No Paper, Door Open, Paper Jam, Offline, Service) | SNMP error flags - shows only the single most serious problem |\n| Toner Left %, Drum Left % | The printer's own web \"Maintenance Information\" page |\n| Page Count | SNMP |\n| Paper (OK, Low, Empty) | SNMP error flags |\n\nThe five Yes/No values are separate so each can be used on its own in a program, and several can be Yes at once (for example Low Toner and Low Paper). The Error value is kept for a quick one-line summary. Low Paper is Yes for both low and empty paper; Paper shows which.\n\nThere is a **Refresh** command on the printer node. Status is read every 30 seconds; toner and drum every 10 minutes. The printer is marked Offline after two missed readings in a row. While Offline, Printing is set to No; the other Yes/No values keep their last reading.\n\n## Setup\n\n1. Install the plugin and open its configuration page.\n2. Enter `printer_host` (the printer's IP address), or leave it blank and press **Discover** on the controller to search the network.\n3. Leave `snmp_community` as `public` unless you changed it on the printer.\n4. SNMP must be on in the printer (Network > Protocol, \"Enable Industry Standard SNMP\"). If the web page answers but SNMP does not, the plugin shows a notice and only toner, drum and page count are available.\n\nGive the printer a DHCP reservation in your router so its address never changes.\n\n## Finding the printer by itself (mDNS)\n\nWith `printer_host` blank, **Discover** searches for Brother printers (IPP, LPD and raw-print service types) and uses the first one found. Set `printer_model` if you have more than one Brother. If the printer stops answering for several readings in a row, the plugin searches again and switches to the new address only if it matches the printer it already knows (by name or by model).\n\n## What is and is not tested\n\nTested on a real HL-L2325DW: reading the Sleeping state, toner, drum, page count and \"no errors\" over SNMP and the web page, plus offline handling for an unreachable address and a wrong community name.\n\nChecked only with automated tests using made-up readings, never on the real printer: the five Yes/No values turning on. Printing, warming up, low/no toner, low/no paper, door open, jams and offline come from the standard SNMP definitions and have not been seen on a real printer. Whether polling keeps the printer awake is unknown.\n\nThe HL-L2325DW reports toner over SNMP only as \"some remaining\", so its low-toner flag may never trip; that is why Low Toner also turns on when the web page shows 10% or less.\n\nThe automatic mDNS finding uses the platform's search; the exact shape of its replies on a real eisy has not been confirmed (so far the searches on the test eisy returned empty lists from the plugin), so the plugin reads them defensively and logs what arrives. Entering the IP address by hand does not depend on it.\n\nToner percentage cannot be read over SNMP on this model, which is why it is taken from the printer's web page. Other Brother models may lay that page out differently.\n\nNo account, password or cloud service is used. Everything stays on your network.\n",
+  "override_bodies": {
+    "start": "    def start(self):\n        from printer_node import LOGGER\n        from brother_manager import get_mgr\n        LOGGER.info('Brother Printer starting')\n        get_mgr(self).on_start()\n",
+    "stop": "    def stop(self):\n        from printer_node import LOGGER\n        LOGGER.info('Brother Printer stopping')\n",
+    "discover": "    def discover(self, *args, **kwargs):\n        from brother_manager import get_mgr\n        get_mgr(self).on_discover()\n",
+    "shortPoll": "    def shortPoll(self, *args, **kwargs):\n        from brother_manager import get_mgr\n        get_mgr(self).poll_fast()\n",
+    "longPoll": "    def longPoll(self, *args, **kwargs):\n        from brother_manager import get_mgr\n        get_mgr(self).poll_slow()\n",
+    "parameterHandler": "    def parameterHandler(self, params):\n        from brother_manager import get_mgr\n        get_mgr(self).on_params(params)\n",
+    "handle_mdns_results": "    def handle_mdns_results(self, results):\n        from brother_manager import get_mgr\n        get_mgr(self).on_mdns(results)\n"
+  },
+  "node_classes": {
+    "printer_node": "'''Brother printer node plus the helpers it needs (SNMP v2c reader, web page parser,\nmDNS result handling).  Polling/finding logic is in brother_manager.py.'''\nimport html\nimport json\nimport random\nimport re\nimport socket\nimport threading\nimport time\n\nimport requests\nimport udi_interface\n\nLOGGER = udi_interface.LOGGER\n\nMDNS_TYPES = ('_ipp._tcp', '_printer._tcp', '_pdl-datastream._tcp')\n\nLOW_TONER_PCT = 10   # web page toner at or below this counts as Low Toner\n\nOID_PRINTER_STATUS = '1.3.6.1.2.1.25.3.5.1.1.1'\nOID_DEVICE_STATUS = '1.3.6.1.2.1.25.3.2.1.5.1'\nOID_ERROR_STATE = '1.3.6.1.2.1.25.3.5.1.2.1'\nOID_PAGES = '1.3.6.1.2.1.43.10.2.1.4.1.1'\nOID_PANEL = '1.3.6.1.2.1.43.16.5.1.2.1.1'\nOID_DESCR = '1.3.6.1.2.1.25.3.2.1.3.1'\n\n\n# ----------------------------------------------------------------------------\n# Minimal SNMP v2c GET (BER encode / decode)\n# ----------------------------------------------------------------------------\ndef _len(n):\n    if n < 128:\n        return bytes([n])\n    b = n.to_bytes((n.bit_length() + 7) // 8, 'big')\n    return bytes([0x80 | len(b)]) + b\n\n\ndef _tlv(tag, val):\n    return bytes([tag]) + _len(len(val)) + val\n\n\ndef _int(n):\n    length = max(1, (n.bit_length() + 8) // 8)\n    return _tlv(2, n.to_bytes(length, 'big', signed=True))\n\n\ndef _oid(s):\n    p = [int(x) for x in s.strip('.').split('.')]\n    out = bytearray([40 * p[0] + p[1]])\n    for n in p[2:]:\n        chunk = [n & 0x7f]\n        n >>= 7\n        while n:\n            chunk.append(0x80 | (n & 0x7f))\n            n >>= 7\n        out.extend(reversed(chunk))\n    return _tlv(6, bytes(out))\n\n\ndef _read(buf, pos):\n    tag = buf[pos]\n    pos += 1\n    ln = buf[pos]\n    pos += 1\n    if ln & 0x80:\n        n = ln & 0x7f\n        ln = int.from_bytes(buf[pos:pos + n], 'big')\n        pos += n\n    if pos + ln > len(buf):\n        raise ValueError('truncated SNMP data')\n    return tag, buf[pos:pos + ln], pos + ln\n\n\ndef _dec_oid(b):\n    first = b[0]\n    parts = [first // 40, first % 40]\n    n = 0\n    for c in b[1:]:\n        n = (n << 7) | (c & 0x7f)\n        if not c & 0x80:\n            parts.append(n)\n            n = 0\n    return '.'.join(str(x) for x in parts)\n\n\ndef _dec_val(tag, v):\n    if tag == 0x02:\n        return int.from_bytes(v, 'big', signed=True) if v else 0\n    if tag in (0x41, 0x42, 0x43, 0x46):\n        return int.from_bytes(v, 'big')\n    if tag == 0x04:\n        return bytes(v)\n    if tag == 0x06:\n        return _dec_oid(v)\n    if tag == 0x40 and len(v) == 4:\n        return '.'.join(str(x) for x in v)\n    return None  # NULL, noSuchObject (0x80), noSuchInstance (0x81), endOfMibView (0x82)\n\n\ndef build_get(community, rid, oids):\n    vbs = b''.join(_tlv(0x30, _oid(o) + _tlv(5, b'')) for o in oids)\n    pdu = _tlv(0xA0, _int(rid) + _int(0) + _int(0) + _tlv(0x30, vbs))\n    return _tlv(0x30, _int(1) + _tlv(4, community.encode()) + pdu)\n\n\ndef parse_response(data):\n    '''Returns (request_id, error_status, {oid: value}).'''\n    tag, body, _ = _read(data, 0)\n    if tag != 0x30:\n        raise ValueError('not an SNMP message')\n    _t, _v, pos = _read(body, 0)\n    _t, _c, pos = _read(body, pos)\n    tag, pdu, _ = _read(body, pos)\n    if tag != 0xA2:\n        raise ValueError('not an SNMP response')\n    _t, rb, p = _read(pdu, 0)\n    _t, eb, p = _read(pdu, p)\n    _t, _ib, p = _read(pdu, p)\n    _t, vbs, _ = _read(pdu, p)\n    values = {}\n    q = 0\n    while q < len(vbs):\n        _t, vb, q = _read(vbs, q)\n        _t1, o, r = _read(vb, 0)\n        t2, v, _ = _read(vb, r)\n        values[_dec_oid(o)] = _dec_val(t2, v)\n    return (int.from_bytes(rb, 'big', signed=True),\n            int.from_bytes(eb, 'big', signed=True) if eb else 0,\n            values)\n\n\ndef snmp_get(host, community, oids, timeout=2.0, retries=1, port=161):\n    '''One SNMP v2c GET for several OIDs. Returns {oid: value} or None if no answer.'''\n    rid = random.randint(1, 0x7ffffff)\n    packet = build_get(community, rid, oids)\n    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\n    try:\n        for _ in range(retries + 1):\n            try:\n                sock.sendto(packet, (host, port))\n            except OSError:\n                return None\n            deadline = time.time() + timeout\n            while True:\n                remaining = deadline - time.time()\n                if remaining <= 0:\n                    break\n                sock.settimeout(remaining)\n                try:\n                    data, _addr = sock.recvfrom(65535)\n                except socket.timeout:\n                    break\n                except OSError:\n                    return None\n                try:\n                    got, err, vals = parse_response(data)\n                except Exception:\n                    continue\n                if got != rid:\n                    continue\n                if err != 0:\n                    return {}\n                return vals\n        return None\n    finally:\n        sock.close()\n\n\n# ----------------------------------------------------------------------------\n# Interpreting printer values\n# ----------------------------------------------------------------------------\ndef _bit(flags, n):\n    i = n // 8\n    return bool(flags and len(flags) > i and flags[i] & (0x80 >> (n % 8)))\n\n\ndef state_code(printer_status, device_status, panel):\n    '''0 Offline,1 Ready,2 Printing,3 Warming Up,4 Warning,5 Down,6 Sleeping'''\n    if panel and 'sleep' in panel.lower():\n        return 6\n    if device_status == 5:\n        return 5\n    if printer_status == 4:\n        return 2\n    if printer_status == 5:\n        return 3\n    if device_status == 3:\n        return 4\n    if printer_status == 3:\n        return 1\n    return 1 if device_status == 2 else 4\n\n\ndef error_code(flags):\n    '''hrPrinterDetectedErrorState bits (RFC 2790): lowPaper0 noPaper1 lowToner2 tonerEmpty3\n    doorOpen4 jammed5 offline6 serviceRequested7.  Returns the most serious one.\n    0 None,1 Low Toner,2 No Toner,3 Low Paper,4 No Paper,5 Door Open,6 Paper Jam,7 Offline,8 Service'''\n    if _bit(flags, 5):\n        return 6\n    if _bit(flags, 4):\n        return 5\n    if _bit(flags, 3):\n        return 2\n    if _bit(flags, 1):\n        return 4\n    if _bit(flags, 2):\n        return 1\n    if _bit(flags, 0):\n        return 3\n    if _bit(flags, 6):\n        return 7\n    if _bit(flags, 7):\n        return 8\n    return 0\n\n\ndef paper_code(flags):\n    if _bit(flags, 1):\n        return 2\n    if _bit(flags, 0):\n        return 1\n    return 0\n\n\ndef condition_flags(flags):\n    '''Independent yes/no conditions from the same error bits (several can be true at once).\n    low_toner includes toner-empty, low_paper includes no-paper.'''\n    return {\n        'low_toner': _bit(flags, 2) or _bit(flags, 3),\n        'low_paper': _bit(flags, 0) or _bit(flags, 1),\n        'door_open': _bit(flags, 4),\n        'jam': _bit(flags, 5),\n    }\n\n\ndef read_snmp(host, community):\n    vals = snmp_get(host, community, [OID_PRINTER_STATUS, OID_DEVICE_STATUS, OID_ERROR_STATE,\n                                      OID_PAGES, OID_PANEL, OID_DESCR])\n    if not vals:\n        return None\n    ps = vals.get(OID_PRINTER_STATUS)\n    ds = vals.get(OID_DEVICE_STATUS)\n    if ps is None and ds is None:\n        return None\n    flags = vals.get(OID_ERROR_STATE)\n    panel = vals.get(OID_PANEL)\n    panel = panel.decode('latin-1').strip() if isinstance(panel, bytes) else ''\n    descr = vals.get(OID_DESCR)\n    descr = descr.decode('latin-1').strip() if isinstance(descr, bytes) else ''\n    pages = vals.get(OID_PAGES)\n    return {\n        'state': state_code(ps, ds, panel),\n        'error': error_code(flags),\n        'paper': paper_code(flags),\n        'flags': condition_flags(flags),\n        'pages': pages if isinstance(pages, int) else None,\n        'panel': panel,\n        'model': descr,\n    }\n\n\n# ----------------------------------------------------------------------------\n# Web information page (toner / drum percentages)\n# ----------------------------------------------------------------------------\ndef _clean(s):\n    return html.unescape(re.sub(r'<[^>]+>', '', s)).replace('\\xa0', ' ').strip()\n\n\ndef parse_info(text):\n    out = {}\n    for dt, dd in re.findall(r'<dt>(.*?)</dt>\\s*<dd>(.*?)</dd>', text, re.S | re.I):\n        label = _clean(dt).lower()\n        value = _clean(dd)\n        m = re.match(r'(\\d+)\\s*%', value)\n        if label.startswith('drum unit') and m and 'drum' not in out:\n            out['drum'] = min(100, int(m.group(1)))\n        elif label.startswith('toner') and m and 'toner' not in out:\n            out['toner'] = min(100, int(m.group(1)))\n        elif label.startswith('page counter') and 'pages' not in out and value.isdigit():\n            out['pages'] = int(value)\n        elif label.startswith('model name') and 'model' not in out:\n            out['model'] = value\n    return out\n\n\ndef fetch_info(host, timeout=5):\n    try:\n        r = requests.get('http://%s/general/information.html?kind=item' % host, timeout=timeout)\n        if r.status_code != 200:\n            return None\n        r.encoding = 'iso-8859-1'\n        info = parse_info(r.text)\n        return info or None\n    except Exception as ex:\n        LOGGER.debug('Brother web page not reachable at %s: %s', host, ex)\n        return None\n\n\n# ----------------------------------------------------------------------------\n# mDNS result handling (result shape is NOT confirmed on a real eisy - be defensive)\n# ----------------------------------------------------------------------------\n_IP_RE = re.compile(r'\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b')\n_BRW_RE = re.compile(r'brw[0-9a-f]{12}', re.I)\n_UUID_RE = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', re.I)\n\n\ndef _norm(s):\n    return re.sub(r'[^a-z0-9]', '', (s or '').lower())\n\n\ndef _ips(text):\n    out = []\n    for m in _IP_RE.findall(text):\n        parts = [int(x) for x in m.split('.')]\n        if any(p > 255 for p in parts):\n            continue\n        if parts[0] in (0, 127) or (parts[0] == 169 and parts[1] == 254):\n            continue\n        if m not in out:\n            out.append(m)\n    return out\n\n\ndef _ips_of(obj, text):\n    if isinstance(obj, dict):\n        for k in ('addresses', 'address', 'ip', 'ipv4', 'host_ip'):\n            if k in obj:\n                found = _ips(json.dumps(obj[k], default=str))\n                if found:\n                    return found\n    return _ips(text)\n\n\ndef _is_brother(text):\n    low = text.lower()\n    return 'brother' in low or bool(_BRW_RE.search(low))\n\n\ndef _find(obj, out):\n    children = []\n    if isinstance(obj, dict):\n        children = list(obj.values())\n    elif isinstance(obj, (list, tuple)):\n        children = list(obj)\n    found = False\n    for ch in children:\n        if isinstance(ch, (dict, list, tuple)) and _find(ch, out):\n            found = True\n    if found:\n        return True\n    if not isinstance(obj, (dict, list, tuple)):\n        return False\n    text = json.dumps(obj, default=str)\n    if _is_brother(text):\n        ips = _ips_of(obj, text)\n        if ips:\n            m = _BRW_RE.search(text) or _UUID_RE.search(text)\n            out.append({'ip': ips[0], 'text': text, 'id': m.group(0).lower() if m else ''})\n            return True\n    return False\n\n\ndef extract_candidates(results):\n    '''Find Brother printers with an IPv4 address anywhere in an mDNS result of unknown shape.'''\n    found = []\n    _find(results, found)\n    seen = set()\n    out = []\n    for c in found:\n        if c['ip'] not in seen:\n            seen.add(c['ip'])\n            out.append(c)\n    return out\n\n\ndef pick(cands, ident, model, min_score):\n    '''3 = same printer id, 2 = model matches, 1 = any Brother.'''\n    nm = _norm(model)\n    ni = _norm(ident)\n    best, best_score = None, 0\n    for c in cands:\n        t = _norm(c['text'])\n        score = 1\n        if nm and nm in t:\n            score = 2\n        if ni and ni in t:\n            score = 3\n        if score >= min_score and score > best_score:\n            best, best_score = c, score\n    return best\n\n\n# ----------------------------------------------------------------------------\n# Node\n# ----------------------------------------------------------------------------\nclass PrinterNode(udi_interface.Node):\n    id = 'printer'\n    drivers = [\n        {'driver': 'ST', 'value': 0, 'uom': 25},\n        {'driver': 'PSTATE', 'value': 0, 'uom': 25},\n        {'driver': 'PRINTING', 'value': 0, 'uom': 25},\n        {'driver': 'LOW_TONER', 'value': 0, 'uom': 25},\n        {'driver': 'LOW_PAPER', 'value': 0, 'uom': 25},\n        {'driver': 'DOOR_OPEN', 'value': 0, 'uom': 25},\n        {'driver': 'JAM', 'value': 0, 'uom': 25},\n        {'driver': 'ERR', 'value': 0, 'uom': 25},\n        {'driver': 'TONER', 'value': 0, 'uom': 51},\n        {'driver': 'DRUM', 'value': 0, 'uom': 51},\n        {'driver': 'PAGES', 'value': 0, 'uom': 56},\n        {'driver': 'PAPER', 'value': 0, 'uom': 25},\n    ]\n\n    def __init__(self, polyglot, primary, address, name, manager):\n        super().__init__(polyglot, primary, address, name)\n        self.manager = manager\n        self.flag_low_toner = False   # from the printer's SNMP error flags\n        self.toner_pct = None         # from the printer's web page\n\n    def set_online(self, on):\n        self.setDriver('ST', 1 if on else 0)\n\n    def set_offline(self):\n        self.setDriver('ST', 0)\n        self.setDriver('PSTATE', 0, text='Offline')\n        self.setDriver('PRINTING', 0)\n\n    def _update_low_toner(self):\n        low = self.flag_low_toner or (self.toner_pct is not None and self.toner_pct <= LOW_TONER_PCT)\n        self.setDriver('LOW_TONER', 1 if low else 0)\n\n    def apply_snmp(self, s):\n        self.setDriver('ST', 1)\n        self.setDriver('PSTATE', s['state'], text=s.get('panel') or None)\n        self.setDriver('PRINTING', 1 if s['state'] == 2 else 0)\n        fl = s.get('flags') or {}\n        self.setDriver('LOW_PAPER', 1 if fl.get('low_paper') else 0)\n        self.setDriver('DOOR_OPEN', 1 if fl.get('door_open') else 0)\n        self.setDriver('JAM', 1 if fl.get('jam') else 0)\n        self.flag_low_toner = bool(fl.get('low_toner'))\n        self._update_low_toner()\n        self.setDriver('ERR', s['error'])\n        self.setDriver('PAPER', s['paper'])\n        if s.get('pages') is not None:\n            self.setDriver('PAGES', s['pages'])\n\n    def apply_web(self, info):\n        if 'toner' in info:\n            self.setDriver('TONER', info['toner'])\n            self.toner_pct = info['toner']\n            self._update_low_toner()\n        if 'drum' in info:\n            self.setDriver('DRUM', info['drum'])\n        if 'pages' in info and not self.manager.snmp_ok:\n            self.setDriver('PAGES', info['pages'])\n\n    def refresh(self, command=None):\n        threading.Thread(target=self.manager.poll_all, daemon=True).start()\n\n    commands = {'REFRESH': refresh}\n"
+  },
+  "tests": {
+    "test_brother.py": "import os\nimport socket\nimport sys\nimport tempfile\nimport threading\nimport unittest\nfrom types import SimpleNamespace\nfrom unittest.mock import MagicMock\n\nsys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))\nimport printer_node as pn  # noqa: E402\nimport brother_manager as bm  # noqa: E402\n\n\ndef make_response(rid, pairs, err=0):\n    vbs = b''.join(pn._tlv(0x30, pn._oid(o) + tlv) for o, tlv in pairs)\n    pdu = pn._tlv(0xA2, pn._int(rid) + pn._int(err) + pn._int(0) + pn._tlv(0x30, vbs))\n    return pn._tlv(0x30, pn._int(1) + pn._tlv(4, b'public') + pdu)\n\n\nPAIRS = [\n    ('1.3.6.1.2.1.25.3.5.1.1.1', pn._tlv(2, b'\\x03')),\n    ('1.3.6.1.2.1.25.3.5.1.2.1', pn._tlv(4, b'\\x00')),\n    ('1.3.6.1.2.1.43.10.2.1.4.1.1', pn._tlv(0x41, (1263).to_bytes(2, 'big'))),\n    ('1.3.6.1.2.1.43.16.5.1.2.1.1', pn._tlv(4, b'Ready')),\n    ('1.3.6.1.2.1.99.99.1', pn._tlv(0x81, b'')),\n]\n\nINFO_HTML = ('<dl class=\"items\"><dt>Model&#32;Name</dt><dd>Brother&nbsp;HL-L2325DW</dd></dl>'\n             '<dl class=\"items\"><dt>Page&#32;Counter</dt><dd>1263</dd></dl>'\n             '<h3>Remaining&#32;Life</h3><dl class=\"items\"><dt>Drum&#32;Unit*</dt><dd>96%</dd>'\n             '<dt>Toner**</dt><dd>50%</dd></dl>'\n             '<h3>Replace&#32;Count</h3><dl class=\"items\"><dt>Toner</dt><dd>1<span>Time(s)</span></dd></dl>')\n\nPRINTER = {\n    'instance': 'Brother HL-L2325DW', 'service_type': '_ipp._tcp',\n    'host': 'brwf0a654d37564.local', 'port': 631, 'addresses': ['192.168.0.140'],\n    'txt': {'usb_MFG': 'Brother', 'ty': 'Brother HL-L2325DW',\n            'UUID': 'e3248000-80ce-11db-8000-f0a654d37564'},\n}\nOTHER = {'instance': 'ESP32-WebServer', 'host': 'yolink.local', 'addresses': ['192.168.0.149']}\n\n\nclass TestSnmp(unittest.TestCase):\n    def test_encoding(self):\n        self.assertEqual(pn._oid('1.3.6.1.2.1.1.1.0'), bytes.fromhex('06082b06010201010100'))\n        self.assertEqual(pn._len(300), b'\\x82\\x01\\x2c')\n        self.assertEqual(pn._int(-3), b'\\x02\\x01\\xfd')\n        self.assertEqual(pn._int(128), b'\\x02\\x02\\x00\\x80')\n        self.assertEqual(pn._dec_oid(pn._oid('1.3.6.1.4.1.2435.2.3')[2:]), '1.3.6.1.4.1.2435.2.3')\n\n    def test_parse_response(self):\n        rid, err, vals = pn.parse_response(make_response(77, PAIRS))\n        self.assertEqual((rid, err), (77, 0))\n        self.assertEqual(vals['1.3.6.1.2.1.25.3.5.1.1.1'], 3)\n        self.assertEqual(vals['1.3.6.1.2.1.25.3.5.1.2.1'], b'\\x00')\n        self.assertEqual(vals['1.3.6.1.2.1.43.10.2.1.4.1.1'], 1263)\n        self.assertEqual(vals['1.3.6.1.2.1.43.16.5.1.2.1.1'], b'Ready')\n        self.assertIsNone(vals['1.3.6.1.2.1.99.99.1'])\n\n    def test_snmp_get_against_local_agent(self):\n        srv = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\n        srv.bind(('127.0.0.1', 0))\n        port = srv.getsockname()[1]\n\n        def agent():\n            data, addr = srv.recvfrom(4096)\n            _, body, _ = pn._read(data, 0)\n            _, _, p = pn._read(body, 0)\n            _, _, p = pn._read(body, p)\n            _, pdu, _ = pn._read(body, p)\n            _, rb, _ = pn._read(pdu, 0)\n            srv.sendto(make_response(int.from_bytes(rb, 'big', signed=True), PAIRS), addr)\n\n        t = threading.Thread(target=agent, daemon=True)\n        t.start()\n        vals = pn.snmp_get('127.0.0.1', 'public', [p[0] for p in PAIRS], timeout=2, port=port)\n        t.join(3)\n        srv.close()\n        self.assertEqual(vals['1.3.6.1.2.1.43.10.2.1.4.1.1'], 1263)\n\n    def test_snmp_get_no_answer(self):\n        srv = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\n        srv.bind(('127.0.0.1', 0))\n        port = srv.getsockname()[1]\n        self.assertIsNone(pn.snmp_get('127.0.0.1', 'public', ['1.3.6.1.2.1.1.1.0'],\n                                      timeout=0.2, retries=0, port=port))\n        srv.close()\n\n    def test_read_snmp(self):\n        orig = pn.snmp_get\n        pn.snmp_get = lambda *a, **k: {\n            pn.OID_PRINTER_STATUS: 3, pn.OID_DEVICE_STATUS: 2, pn.OID_ERROR_STATE: b'\\x00',\n            pn.OID_PAGES: 1263, pn.OID_PANEL: b'Ready', pn.OID_DESCR: b'Brother HL-L2325DW'}\n        try:\n            s = pn.read_snmp('x', 'public')\n        finally:\n            pn.snmp_get = orig\n        self.assertEqual(s, {'state': 1, 'error': 0, 'paper': 0, 'pages': 1263,\n                             'flags': {'low_toner': False, 'low_paper': False,\n                                       'door_open': False, 'jam': False},\n                             'panel': 'Ready', 'model': 'Brother HL-L2325DW'})\n\n    def test_read_snmp_no_answer(self):\n        orig = pn.snmp_get\n        pn.snmp_get = lambda *a, **k: None\n        try:\n            self.assertIsNone(pn.read_snmp('x', 'public'))\n        finally:\n            pn.snmp_get = orig\n\n\nclass TestInterpretation(unittest.TestCase):\n    def test_state(self):\n        self.assertEqual(pn.state_code(3, 2, 'Ready'), 1)\n        self.assertEqual(pn.state_code(4, 2, 'Printing'), 2)\n        self.assertEqual(pn.state_code(5, 2, ''), 3)\n        self.assertEqual(pn.state_code(3, 2, 'Sleep'), 6)\n        self.assertEqual(pn.state_code(3, 5, ''), 5)\n        self.assertEqual(pn.state_code(3, 3, ''), 4)\n\n    def test_error(self):\n        for flags, want in [(b'\\x00', 0), (b'\\x20', 1), (b'\\x10', 2), (b'\\x80', 3), (b'\\x40', 4),\n                            (b'\\x08', 5), (b'\\x04', 6), (b'\\x02', 7), (b'\\x01', 8),\n                            (b'\\x24', 6), (None, 0)]:\n            self.assertEqual(pn.error_code(flags), want, flags)\n\n    def test_paper(self):\n        self.assertEqual(pn.paper_code(b'\\x40'), 2)\n        self.assertEqual(pn.paper_code(b'\\x80'), 1)\n        self.assertEqual(pn.paper_code(b'\\x00'), 0)\n\n    def test_parse_info(self):\n        info = pn.parse_info(INFO_HTML)\n        self.assertEqual(info, {'model': 'Brother HL-L2325DW', 'pages': 1263,\n                                'drum': 96, 'toner': 50})\n\n    def test_parse_info_empty(self):\n        self.assertEqual(pn.parse_info('<html>nothing</html>'), {})\n\n\nclass TestConditions(unittest.TestCase):\n    def test_condition_flags(self):\n        none = {'low_toner': False, 'low_paper': False, 'door_open': False, 'jam': False}\n        self.assertEqual(pn.condition_flags(b'\\x00'), none)\n        self.assertEqual(pn.condition_flags(None), none)\n        self.assertEqual(pn.condition_flags(b'\\x80'), dict(none, low_paper=True))    # lowPaper\n        self.assertEqual(pn.condition_flags(b'\\x40'), dict(none, low_paper=True))    # noPaper\n        self.assertEqual(pn.condition_flags(b'\\x20'), dict(none, low_toner=True))    # lowToner\n        self.assertEqual(pn.condition_flags(b'\\x10'), dict(none, low_toner=True))    # tonerEmpty\n        self.assertEqual(pn.condition_flags(b'\\x08'), dict(none, door_open=True))\n        self.assertEqual(pn.condition_flags(b'\\x04'), dict(none, jam=True))\n        self.assertEqual(pn.condition_flags(b'\\x02'), none)                          # offline only\n        self.assertEqual(pn.condition_flags(b'\\x01'), none)                          # service only\n\n    def test_several_at_once(self):\n        f = pn.condition_flags(b'\\xa4')   # lowPaper + lowToner + jammed\n        self.assertTrue(f['low_paper'] and f['low_toner'] and f['jam'])\n        self.assertFalse(f['door_open'])\n\n    def make_node(self):\n        n = pn.PrinterNode.__new__(pn.PrinterNode)\n        n.setDriver = MagicMock()\n        n.manager = SimpleNamespace(snmp_ok=True)\n        n.flag_low_toner = False\n        n.toner_pct = None\n        return n\n\n    def last(self, n):\n        return {c.args[0]: c.args[1] for c in n.setDriver.call_args_list}\n\n    def snmp(self, state=1, flags=b'\\x00', error=0):\n        return {'state': state, 'error': error, 'paper': pn.paper_code(flags),\n                'flags': pn.condition_flags(flags), 'pages': 10, 'panel': 'x', 'model': 'm'}\n\n    def test_apply_idle(self):\n        n = self.make_node()\n        n.apply_snmp(self.snmp())\n        v = self.last(n)\n        for k in ('PRINTING', 'LOW_TONER', 'LOW_PAPER', 'DOOR_OPEN', 'JAM'):\n            self.assertEqual(v[k], 0, k)\n\n    def test_apply_printing(self):\n        n = self.make_node()\n        n.apply_snmp(self.snmp(state=2))\n        self.assertEqual(self.last(n)['PRINTING'], 1)\n\n    def test_apply_door_and_jam(self):\n        n = self.make_node()\n        n.apply_snmp(self.snmp(flags=b'\\x0c', error=6))\n        v = self.last(n)\n        self.assertEqual((v['DOOR_OPEN'], v['JAM'], v['LOW_PAPER'], v['LOW_TONER']), (1, 1, 0, 0))\n\n    def test_low_toner_from_flag_and_from_percent(self):\n        n = self.make_node()\n        n.apply_snmp(self.snmp(flags=b'\\x20'))\n        self.assertEqual(self.last(n)['LOW_TONER'], 1)\n        n = self.make_node()\n        n.apply_snmp(self.snmp())\n        n.apply_web({'toner': 10})\n        self.assertEqual(self.last(n)['LOW_TONER'], 1)\n        n.apply_web({'toner': 11})\n        self.assertEqual(self.last(n)['LOW_TONER'], 0)\n\n    def test_percent_does_not_clear_flag(self):\n        n = self.make_node()\n        n.apply_snmp(self.snmp(flags=b'\\x20'))\n        n.apply_web({'toner': 80})\n        self.assertEqual(self.last(n)['LOW_TONER'], 1)\n        n.apply_snmp(self.snmp())          # flag gone, 80% -> no longer low\n        self.assertEqual(self.last(n)['LOW_TONER'], 0)\n\n    def test_offline_clears_printing_only(self):\n        n = self.make_node()\n        n.set_offline()\n        v = self.last(n)\n        self.assertEqual((v['ST'], v['PSTATE'], v['PRINTING']), (0, 0, 0))\n        self.assertNotIn('JAM', v)\n\n\nclass TestMdns(unittest.TestCase):\n    def test_flat_list(self):\n        c = pn.extract_candidates([PRINTER, OTHER])\n        self.assertEqual([x['ip'] for x in c], ['192.168.0.140'])\n        self.assertEqual(c[0]['id'], 'brwf0a654d37564')\n\n    def test_wrapped_and_duplicates(self):\n        c = pn.extract_candidates({'results': [PRINTER, dict(PRINTER, service_type='_printer._tcp')]})\n        self.assertEqual(len(c), 1)\n\n    def test_no_address(self):\n        self.assertEqual(pn.extract_candidates([{'instance': 'Brother X', 'host': 'a.local'}]), [])\n\n    def test_garbage(self):\n        self.assertEqual(pn.extract_candidates(None), [])\n        self.assertEqual(pn.extract_candidates('hello'), [])\n        self.assertEqual(pn.extract_candidates([]), [])\n\n    def test_pick(self):\n        other = dict(PRINTER, instance='Brother MFC-9999', addresses=['192.168.0.50'],\n                     host='brw000000000001.local', txt={'ty': 'Brother MFC-9999'})\n        c = pn.extract_candidates([other, PRINTER])\n        self.assertEqual(pn.pick(c, '', '', 1)['ip'], '192.168.0.50')   # first Brother wins\n        self.assertEqual(pn.pick(c, '', 'HL-L2325DW', 2)['ip'], '192.168.0.140')\n        self.assertEqual(pn.pick(c, 'brwf0a654d37564', '', 2)['ip'], '192.168.0.140')\n        self.assertIsNone(pn.pick(c, '', '', 2))\n\n\ndef make_mgr(param_host=''):\n    ctl = SimpleNamespace(poly=MagicMock(), persist_dir=tempfile.mkdtemp(), address='brother',\n                          search_mdns=MagicMock(return_value=True))\n    m = bm.Manager(ctl)\n    m.param_host = param_host\n    m.started = True\n    m._kick = MagicMock()\n    return m\n\n\nclass TestManager(unittest.TestCase):\n    def test_host_priority(self):\n        m = make_mgr('1.1.1.1')\n        self.assertEqual(m.host, '1.1.1.1')\n        m._remember('2.2.2.2')\n        self.assertEqual(m.host, '2.2.2.2')\n        m.param_host = '3.3.3.3'          # user edits the setting: typed address wins again\n        self.assertEqual(m.host, '3.3.3.3')\n        m.param_host = ''\n        m.saved = {'host': '4.4.4.4', 'param_host': ''}\n        self.assertEqual(m.host, '4.4.4.4')\n\n    def test_saved_survives_restart(self):\n        m = make_mgr('')\n        m._remember('9.9.9.9')\n        m2 = bm.Manager(m.ctl)\n        self.assertEqual(m2.host, '9.9.9.9')\n\n    def test_adopt_when_no_host(self):\n        m = make_mgr('')\n        m.on_mdns([PRINTER, OTHER])\n        self.assertEqual(m.host, '192.168.0.140')\n        m._kick.assert_called_once()\n\n    def test_adopt_respects_model_hint(self):\n        m = make_mgr('')\n        m.model_hint = 'MFC-9999'\n        m.on_mdns([PRINTER])\n        self.assertEqual(m.host, '')\n\n    def test_ignored_while_printer_answers(self):\n        m = make_mgr('10.0.0.5')\n        m.misses = 0\n        m.on_mdns([PRINTER])\n        self.assertEqual(m.host, '10.0.0.5')\n\n    def test_refind_switches_when_lost_and_model_known(self):\n        m = make_mgr('10.0.0.5')\n        m.saved['model'] = 'Brother HL-L2325DW'\n        m.misses = 5\n        m.on_mdns([PRINTER])\n        self.assertEqual(m.host, '192.168.0.140')\n\n    def test_refind_does_not_hop_to_other_printer(self):\n        m = make_mgr('10.0.0.5')\n        m.saved['model'] = 'Brother HL-L2325DW'\n        m.misses = 5\n        other = dict(PRINTER, instance='Brother MFC-9999', addresses=['192.168.0.50'],\n                     host='brw000000000001.local', txt={'ty': 'Brother MFC-9999'})\n        m.on_mdns([other])\n        self.assertEqual(m.host, '10.0.0.5')\n\n    def test_refind_without_any_identity_does_not_switch(self):\n        m = make_mgr('10.0.0.5')\n        m.misses = 5\n        m.on_mdns([PRINTER])\n        self.assertEqual(m.host, '10.0.0.5')\n\n    def test_search_throttle_and_calls(self):\n        m = make_mgr('')\n        self.assertTrue(m.search('adopt', force=True))\n        self.assertEqual(m.ctl.search_mdns.call_count, 6)\n        m.ctl.search_mdns.assert_any_call('_ipp._tcp', None, None)\n        m.ctl.search_mdns.assert_any_call('_ipp', None, 'tcp')\n        self.assertFalse(m.search('adopt'))\n\n\nif __name__ == '__main__':\n    unittest.main()\n"
+  },
+  "custom_param_docs": "# Brother Printer settings\n\n**printer_host** - The printer's IP address, for example `192.168.0.140`. You can find it on the printer's own network report, or in your router's device list. Leave it **blank** and the plugin will try to find a Brother printer on your network by itself (press **Discover** on the controller). A fixed IP address is the most dependable option, so give the printer a DHCP reservation in your router if you can.\n\n**snmp_community** - Normally `public`. Only change it if you have changed the printer's SNMP community name. The printer must have SNMP turned on (on Brother printers this is the setting called \"Enable Industry Standard SNMP\" in the printer's web page under Network > Protocol).\n\n**printer_model** - Optional. If you have more than one Brother printer, type your model here (for example `HL-L2325DW`) so automatic finding picks the right one. Leave blank if you only have one.\n\nAfter changing a setting, the plugin picks it up right away. If the printer ever changes IP address, the plugin searches for it again by name or model and switches to the new address by itself; it keeps your typed address as a fallback only until you edit it.",
+  "custom_typed_params": null,
+  "controller_class": "Controller",
+  "controller_module": "plugin",
+  "version": "1.1.0"
+}

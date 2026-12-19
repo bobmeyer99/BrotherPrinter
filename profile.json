@@ -1,0 +1,229 @@
+{
+  "editors": [
+    {
+      "id": "br_online",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "Offline",
+            "1": "Online"
+          }
+        }
+      ]
+    },
+    {
+      "id": "br_state",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2,3,4,5,6",
+          "names": {
+            "0": "Offline",
+            "1": "Ready",
+            "2": "Printing",
+            "3": "Warming Up",
+            "4": "Warning",
+            "5": "Down",
+            "6": "Sleeping"
+          }
+        }
+      ]
+    },
+    {
+      "id": "br_error",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2,3,4,5,6,7,8",
+          "names": {
+            "0": "None",
+            "1": "Low Toner",
+            "2": "No Toner",
+            "3": "Low Paper",
+            "4": "No Paper",
+            "5": "Door Open",
+            "6": "Paper Jam",
+            "7": "Offline",
+            "8": "Service Requested"
+          }
+        }
+      ]
+    },
+    {
+      "id": "br_percent",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "br_pages",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 99999999,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "br_paper",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2",
+          "names": {
+            "0": "OK",
+            "1": "Low",
+            "2": "Empty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "br_yesno",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "No",
+            "1": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "Brother Printer",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "DISCOVER",
+            "name": "Discover",
+            "native": "false",
+            "parameters": []
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "printer",
+      "name": "Brother Printer",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Online",
+          "editor": "br_online"
+        },
+        {
+          "id": "PSTATE",
+          "name": "Printer State",
+          "editor": "br_state"
+        },
+        {
+          "id": "PRINTING",
+          "name": "Printing",
+          "editor": "br_yesno"
+        },
+        {
+          "id": "LOW_TONER",
+          "name": "Low Toner",
+          "editor": "br_yesno"
+        },
+        {
+          "id": "LOW_PAPER",
+          "name": "Low Paper",
+          "editor": "br_yesno"
+        },
+        {
+          "id": "DOOR_OPEN",
+          "name": "Door Open",
+          "editor": "br_yesno"
+        },
+        {
+          "id": "JAM",
+          "name": "Paper Jam",
+          "editor": "br_yesno"
+        },
+        {
+          "id": "ERR",
+          "name": "Error",
+          "editor": "br_error"
+        },
+        {
+          "id": "TONER",
+          "name": "Toner Left",
+          "editor": "br_percent"
+        },
+        {
+          "id": "DRUM",
+          "name": "Drum Left",
+          "editor": "br_percent"
+        },
+        {
+          "id": "PAGES",
+          "name": "Page Count",
+          "editor": "br_pages"
+        },
+        {
+          "id": "PAPER",
+          "name": "Paper",
+          "editor": "br_paper"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "REFRESH",
+            "name": "Refresh",
+            "native": "false",
+            "parameters": []
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ],
+  "linkdefs": []
+}

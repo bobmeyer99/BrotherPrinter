@@ -1,0 +1,21 @@
+# secrets / runtime
+.iox_env
+*.key
+*.cert
+*.pem
+*.crt
+*.pid
+*.lock
+crash.log
+logs/
+persist/
+files/
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# build output
+dist/
+# local registration (host-assigned id)
+server_entry.json
